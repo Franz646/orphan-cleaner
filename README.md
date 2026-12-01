@@ -52,6 +52,7 @@ After installation, the **Orphan Cleaner** icon appears in the HA sidebar. All s
 | **Column headers** | Click to sort by Entity ID, Platform, Category or Age - click again to reverse |
 | **Platform badge** | Click on any platform badge to instantly select all entities of that platform |
 | **Category filter** | Dropdown to show only safe, to review or only unavailable entities |
+| **Label filter** | Dropdown to show only the entities with a given label (see below) |
 | **Delete selected** | Delete selected entities with a confirmation dialog |
 | **Save & Delete** | Save a JSON backup of selected entities to `/config/orphan_cleaner_backups/` before deleting |
 | **Remove orphan devices** | Shown when devices with no entities and no integration are found |
@@ -106,6 +107,10 @@ After each scan, a compact bar appears below the stat cards:
 ### Category filter
 
 A dropdown in the toolbar lets you show only one category: **Safe to delete**, **To review** or **Only unavailable**. Combine it with the text filter for precise results.
+
+### Label filter
+
+If you mark entities with Home Assistant labels (for example `purge`), a second dropdown lists the labels used by the current candidates, plus **No label**. Pick one to show only those entities. Labels are also shown as small badges next to each entity, and the text filter matches label names too. The dropdown is disabled when no candidate has a label.
 
 ### Still used
 
@@ -167,6 +172,7 @@ orphans:
     age_hours: null
     disabled_by: null
     used_in: []
+    labels: []
 orphan_devices:
   - device_id: 0123abcd...
     name: Old plug
